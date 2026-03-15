@@ -1,0 +1,66 @@
+# ============================================================
+# Rental Hunter - Scraper Configuration
+# ============================================================
+
+# Facebook login (used for persistent session only on first run)
+facebook:
+  email: "ankitmane11@gmail.com"
+  # password is prompted on first run and session is saved
+  # never stored in plaintext
+
+# Location settings for Marketplace
+location:
+  city: "Somerville"
+  state: "MA"
+  # Marketplace search radius in miles
+  radius_miles: 15
+
+# Groups to scrape (add your group URLs here)
+groups:
+  - name: "Somerville MA Housing, Rooms, Apartments, Sublets, Roommates"
+    url: "https://www.facebook.com/groups/866202890474207/"
+  - name: "Malden Apartments for Rent"
+    url: "https://www.facebook.com/groups/2271940679719667/"
+  - name: "Somerville Apartments for Rent"
+    url: "https://www.facebook.com/groups/285478045466609/"
+    
+  # Add more groups as needed:
+  # - name: "Medford/Somerville Rentals"
+  #   url: "https://www.facebook.com/groups/REPLACE_WITH_GROUP_ID"
+
+# Scraping behavior
+scraping:
+  # How many scroll iterations per source (each scroll loads ~4-8 listings)
+  max_scrolls_marketplace: 8
+  max_scrolls_per_group: 5
+  # Human-like delay range in seconds (gaussian: mean, std_dev)
+  scroll_delay_mean: 3.5
+  scroll_delay_std: 1.2
+  # Minimum delay between actions (seconds)
+  min_action_delay: 1.5
+  # Max delay between actions (seconds)
+  max_action_delay: 6.0
+  # Whether to validate poster profiles (adds time per listing)
+  validate_profiles: true
+  # Max profiles to validate per run (to keep run time reasonable)
+  max_profile_validations_per_run: 20
+
+# Validation scoring weights (out of 100)
+validation:
+  has_profile_photo: 30
+  account_before_2022: 30
+  friends_visible: 15
+  single_group_post: 15
+  reasonable_price: 10
+  # Price sanity bounds for the area (monthly rent)
+  min_reasonable_price: 800
+  max_reasonable_price: 5000
+
+# Database
+database:
+  path: "../data/rentals.db"
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/scrape.log"

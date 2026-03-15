@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+logs/
+*.log
+
+# Browser session (contains login cookies)
+.browser_session/
+
+# Database (local data, not committed)
+data/
+
+# Kotlin/Gradle
+rentalPropertyViewer/.gradle/
+rentalPropertyViewer/build/
+rentalPropertyViewer/.kotlin/
+*.class
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Claude
+.claude/
